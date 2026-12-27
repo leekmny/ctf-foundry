@@ -1,0 +1,222 @@
+[
+  {
+    "id": "WEB-01",
+    "title": "파라미터 바인딩 경계",
+    "track": "WEB",
+    "security_domain": "Input & Access Control Boundaries",
+    "tier": "INTRO",
+    "summary": "문자열 결합 조회가 질의 의도를 왜곡하는 원리를 격리된 읽기 전용 SQLite 모의 테이블로 설명한다. 파라미터 바인딩이 데이터와 구문을 어떻게 분리하는지 확인한다.",
+    "concept_guide": "작은 주문표에서 정확히 일치하는 행을 찾습니다. SQL 문장은 고정하고 검색어는 별도 매개변수로 전달하세요. 쿼리 결과에 포함된 주문 번호를 기록합니다.",
+    "artifact_filename": "WEB-01.zip",
+    "sandbox_route": "/sandbox/WEB-01"
+  },
+  {
+    "id": "WEB-02",
+    "title": "객체 참조 인가 분리",
+    "track": "WEB",
+    "security_domain": "Input & Access Control Boundaries",
+    "tier": "INTRO",
+    "summary": "식별자 기반 자원 조회 시 소유권 검증이 누락되면 타 세션 데이터에 노출되는 구조를 보여준다. 서버 측 세션 소유자 일치 검사의 필요성을 다룬다.",
+    "concept_guide": "인증된 세션의 소유자와 문서의 소유자를 비교합니다. 메뉴에 항목이 보이는지와 서버가 조회를 승인하는지는 별개입니다. 일치하는 항목만 남긴 뒤 문서 이름을 확인하세요.",
+    "artifact_filename": "WEB-02.zip",
+    "sandbox_route": "/sandbox/WEB-02"
+  },
+  {
+    "id": "WEB-03",
+    "title": "서명 토큰 검증 일관성",
+    "track": "WEB",
+    "security_domain": "Input & Access Control Boundaries",
+    "tier": "INTERMEDIATE",
+    "summary": "무상태 인증 토큰에서 알고리즘 화이트리스트와 서명 검증을 엄격히 강제해야 하는 이유를 설명한다. 헤더 신뢰에 의존할 때 발생하는 무결성 약점을 개념적으로 다룬다.",
+    "concept_guide": "저장된 발급자 정책과 신뢰하는 검증기의 판정을 함께 적용합니다. 요청에 적힌 알고리즘 이름만으로 검증을 생략하지 마세요. 정책에 지정된 방식과 서명 검증, 유효 기간이 모두 맞는 판정을 찾습니다.",
+    "artifact_filename": "WEB-03.zip",
+    "sandbox_route": "/sandbox/WEB-03"
+  },
+  {
+    "id": "WEB-04",
+    "title": "템플릿 표현식 격리",
+    "track": "WEB",
+    "security_domain": "Input & Access Control Boundaries",
+    "tier": "INTERMEDIATE",
+    "summary": "사용자 입력을 템플릿 원본으로 직접 렌더링할 때 발생하는 컨텍스트 경계 붕괴를 제한된 모의 렌더러로 설명한다. 자동 이스케이프와 고정 템플릿 분리 원칙을 다룬다.",
+    "concept_guide": "템플릿은 고정하고 이름은 텍스트로 이스케이프합니다. HTML 소스와 사람이 보는 결과를 구분하세요. 응답 코드를 실행하지 않고 반환 문자열을 비교합니다.",
+    "artifact_filename": "WEB-04.zip",
+    "sandbox_route": "/sandbox/WEB-04"
+  },
+  {
+    "id": "WEB-05",
+    "title": "경로 정규화 및 화이트리스트",
+    "track": "WEB",
+    "security_domain": "Input & Access Control Boundaries",
+    "tier": "ADVANCED",
+    "summary": "상대 경로 표현이 파일 조회 범위를 이탈시키는 원리를 가상 파일시스템 딕셔너리에서 재현한다. 정규화 경로와 기준 루트 포함 여부 검사의 중요성을 설명한다.",
+    "concept_guide": "가상 문서함의 키를 정규화한 다음 지정한 루트 안에 있고 등록 목록에도 있는지 확인합니다. 호스트의 실제 폴더에 접근하지 않습니다.",
+    "artifact_filename": "WEB-05.zip",
+    "sandbox_route": "/sandbox/WEB-05"
+  },
+  {
+    "id": "FOR-01",
+    "title": "파일 시그니처 헤더 복구",
+    "track": "FORENSICS",
+    "security_domain": "Data Integrity & Forensic Analysis",
+    "tier": "INTRO",
+    "summary": "확장자와 실제 매직 바이트가 불일치하거나 헤더가 손상된 파일의 구조를 식별하는 원리를 다룬다. 바이너리 오프셋 기반 파일 형식 판별 방법을 학습한다.",
+    "concept_guide": "파일 이름과 실제 형식을 따로 확인합니다. 현장 기록이 가리키는 바이트 위치를 0부터 세고, 식별 가능한 나머지 헤더와 내부 구조를 대조해 형식을 판단합니다. 원본은 그대로 두세요.",
+    "artifact_filename": "FOR-01.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "FOR-02",
+    "title": "PNG 청크 및 메타데이터 검사",
+    "track": "FORENSICS",
+    "security_domain": "Data Integrity & Forensic Analysis",
+    "tier": "INTRO",
+    "summary": "이미지 컨테이너 내부 보조 텍스트 청크와 CRC 무결성 구조를 파싱하는 기법을 설명한다. 시각적으로 보이지 않는 메타데이터 노출 위험을 확인한다.",
+    "concept_guide": "PNG 서명 다음부터 길이, 유형, 데이터, CRC 순으로 청크를 읽습니다. 길이는 빅엔디언입니다. 유형과 데이터의 CRC가 일치하는 보조 텍스트 청크를 확인하세요.",
+    "artifact_filename": "FOR-02.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "FOR-03",
+    "title": "다중 계층 아카이브 타임라인",
+    "track": "FORENSICS",
+    "security_domain": "Data Integrity & Forensic Analysis",
+    "tier": "INTERMEDIATE",
+    "summary": "중첩 압축 파일의 디렉터리 엔트리와 수정 시각 메타데이터를 추적해 변경 이력을 복원한다. 아카이브 해제 시 경로 이탈 및 압축 폭탄 방어 개념을 함께 다룬다.",
+    "concept_guide": "압축을 디스크에 풀 필요가 없습니다. 각 ZIP의 파일 목록에서 메타데이터와 하위 아카이브를 찾고 시간순으로 비교합니다. 이름에 의존하지 말고 엔트리 수와 압축 해제 크기를 제한하세요.",
+    "artifact_filename": "FOR-03.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "FOR-04",
+    "title": "웹 액세스 로그 이상 상관분석",
+    "track": "FORENSICS",
+    "security_domain": "Data Integrity & Forensic Analysis",
+    "tier": "INTERMEDIATE",
+    "summary": "정상 요청 사이에 섞인 비정상 상태 코드와 사용자 에이전트 흐름을 시간순으로 필터링한다. 로그 타임스탬프 정규화와 세션 추적 절차를 설명한다.",
+    "concept_guide": "시각을 같은 시간대로 바꾼 뒤 세션별로 정렬합니다. 서로 다른 사용자 에이전트의 요청을 섞지 않도록 주의하며 연속 상태 코드의 순서를 확인합니다.",
+    "artifact_filename": "FOR-04.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "FOR-05",
+    "title": "모의 패킷 캡처 스트림 재조립",
+    "track": "FORENSICS",
+    "security_domain": "Data Integrity & Forensic Analysis",
+    "tier": "ADVANCED",
+    "summary": "소규모 PCAP 캡처에서 TCP 시퀀스 순서에 따라 분산된 애플리케이션 페이로드를 재구성한다. 평문 프로토콜이 네트워크 도청에 취약한 구조적 이유를 확인한다.",
+    "concept_guide": "같은 통신 방향에 속하는 TCP 데이터를 순서 번호로 정렬합니다. 파일에 저장된 순서와 전송 순서가 다를 수 있습니다. 재전송으로 겹치는 바이트는 한 번만 읽습니다.",
+    "artifact_filename": "FOR-05.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "REV-01",
+    "title": "상태 머신 검증 흐름 분석",
+    "track": "REVERSING",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTRO",
+    "summary": "조건 분기와 상태 전이 테이블로 구성된 Python 바이트코드/소스의 논리 제약을 정적으로 해석한다. 제어 흐름 그래프를 통해 입력 검증 구조를 이해한다.",
+    "concept_guide": "시작 상태, 입력 기호, 다음 상태를 한 행에 하나씩 적습니다. 제공된 전이표에서 현재 상태에 해당하는 규칙만 적용하고 마지막 상태를 기록합니다. 소스는 텍스트로만 읽으세요.",
+    "artifact_filename": "REV-01.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "REV-02",
+    "title": "순열 및 치환 역변환 원리",
+    "track": "REVERSING",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTRO",
+    "summary": "아이콘이 들어갈 칸의 순서와 공개된 이름표를 대조합니다.",
+    "concept_guide": "아이콘이 들어갈 칸의 순서와 공개된 이름표를 대조합니다. 입력과 출력 인덱스의 기준을 확인한 뒤 표를 따라 배열합니다. 별도의 비밀값은 없습니다.",
+    "artifact_filename": "REV-02.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "REV-03",
+    "title": "가상 명령어 인터프리터 해독",
+    "track": "REVERSING",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTERMEDIATE",
+    "summary": "소형 스택 기반 가상 머신의 옵코드 표와 레지스터 변화 규칙을 정적 분석한다. 커스텀 바이트코드가 동작 의미를 어떻게 추상화하는지 확인한다.",
+    "concept_guide": "모형 명령어 표에 적힌 동작만 사용합니다. 각 명령을 읽기 전과 읽은 후의 스택을 기록하고, 피연산자가 필요한 동작에서는 스택에 값이 충분한지 먼저 확인하세요.",
+    "artifact_filename": "REV-03.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "REV-04",
+    "title": "라이선스 체크섬 불변식",
+    "track": "REVERSING",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTERMEDIATE",
+    "summary": "제공된 재고표의 검산 규칙과 자리수 조건을 순서대로 적용합니다.",
+    "concept_guide": "제공된 재고표의 검산 규칙과 자리수 조건을 순서대로 적용합니다. 체크섬은 전송 오류를 찾는 데 쓸 수 있습니다. 출처 확인에는 별도 인증이 필요합니다.",
+    "artifact_filename": "REV-04.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "REV-05",
+    "title": "ELF/PE 구조 메타데이터 분석",
+    "track": "REVERSING",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "ADVANCED",
+    "summary": "모의 실행 파일 섹션 테이블과 문자열 테이블 오프셋을 안전하게 정적 파싱한다. 실행 없이 바이너리 구조를 판독하는 정적 분석 기본 원리를 학습한다.",
+    "concept_guide": "자료는 실행할 수 없는 모형 파일입니다. 헤더에 기록된 섹션 수와 오프셋이 파일 범위 안에 있는지 먼저 확인하고, 문자열 영역의 위치와 섹션 이름을 대응시킵니다.",
+    "artifact_filename": "REV-05.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "CRY-01",
+    "title": "스트림 키 재사용 위험",
+    "track": "CRYPTO",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTRO",
+    "summary": "같은 키로 메시지를 여러 번 처리하는 시스템의 설정을 검토합니다.",
+    "concept_guide": "같은 키로 메시지를 여러 번 처리하는 시스템의 설정을 검토합니다. 키마다 논스 발급 상태를 영구 보관하고, 재시작과 동시 요청에서도 논스를 한 번만 발급하는 정책을 찾으세요.",
+    "artifact_filename": "CRY-01.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "CRY-02",
+    "title": "블록 암호 모드 패턴 보존",
+    "track": "CRYPTO",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTRO",
+    "summary": "기밀성과 무결성을 함께 요구하는 저장소에 맞는 인증 암호화 프로필을 고릅니다.",
+    "concept_guide": "기밀성과 무결성을 함께 요구하는 저장소에 맞는 인증 암호화 프로필을 고릅니다. 승인된 라이브러리의 AEAD 인터페이스와 태그 검증을 마친 뒤에만 데이터를 읽는 조건을 확인하세요.",
+    "artifact_filename": "CRY-02.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "CRY-03",
+    "title": "약한 의사난수 시드 예측",
+    "track": "CRYPTO",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTERMEDIATE",
+    "summary": "운영용 검증 토큰과 재현해야 하는 테스트 표본을 구분하세요.",
+    "concept_guide": "운영용 검증 토큰과 재현해야 하는 테스트 표본을 구분하세요. 토큰은 OS 난수원을 이용하는 표준 보안 API에서 충분한 바이트를 받고 테스트용 고정 시드에 의존하지 않아야 합니다.",
+    "artifact_filename": "CRY-03.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "CRY-04",
+    "title": "공개키 소인수 선택 결함",
+    "track": "CRYPTO",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "INTERMEDIATE",
+    "summary": "이 실습은 가상 조직의 서명 정책을 점검합니다.",
+    "concept_guide": "이 실습은 가상 조직의 서명 정책을 점검합니다. 표준 키 생성기, 정책에 지정한 키 길이, 서명 전용 키 용도, PSS 및 해시 설정을 함께 대조합니다. 키 자체를 만들거나 분석할 필요가 없습니다.",
+    "artifact_filename": "CRY-04.zip",
+    "sandbox_route": null
+  },
+  {
+    "id": "CRY-05",
+    "title": "해시 길이 확장 및 MAC 분리",
+    "track": "CRYPTO",
+    "security_domain": "Logic, Binary & Cryptographic Guarantees",
+    "tier": "ADVANCED",
+    "summary": "공개된 합성 테스트 벡터의 원본 바이트를 그대로 사용합니다.",
+    "concept_guide": "공개된 합성 테스트 벡터의 원본 바이트를 그대로 사용합니다. 표준 라이브러리의 HMAC-SHA256 결과와 제공된 태그를 상수시간 비교 함수로 대조합니다. 실제 운영 키는 사용하지 않습니다.",
+    "artifact_filename": "CRY-05.zip",
+    "sandbox_route": null
+  }
+]
